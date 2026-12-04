@@ -1,6 +1,25 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&display=swap");
+
 /* ==========================================================
-   Base
+   Palette & base
    ========================================================== */
+:root {
+    --blue: rgb(4, 0, 164);
+    --blue-dark: #03006f;
+    --navy: #14173a;
+    --text: #2b2f4a;
+    --muted: #61668a;
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --tint: #eef0fb;
+    --line: #e1e5f1;
+    --display: "Bricolage Grotesque", "Segoe UI", Helvetica, Arial, sans-serif;
+    --body: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    --shadow: 0 1px 2px rgba(20, 23, 58, 0.06), 0 8px 24px rgba(20, 23, 58, 0.07);
+    --shadow-hover: 0 2px 4px rgba(20, 23, 58, 0.08), 0 16px 36px rgba(20, 23, 58, 0.14);
+    --gutter: clamp(1rem, 4vw, 3rem);
+}
+
 *,
 *::before,
 *::after {
@@ -9,28 +28,45 @@
 
 html {
     scroll-behavior: smooth;
-    /* évite que les ancres (#HTML, #Server…) passent sous le header sticky */
-    scroll-padding-top: 120px;
+    scroll-padding-top: 130px;
 }
 
 body {
-    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-family: var(--body);
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 1.7;
+    color: var(--text);
+    background-color: var(--bg);
     width: 100%;
     margin: 0;
     overflow-x: hidden;
 }
 
+h1,
+h2,
+h3 {
+    font-family: var(--display);
+    line-height: 1.15;
+    color: var(--navy);
+}
+
 h1 {
-    font-size: clamp(2.4rem, 8vw, 4.7rem);
-    line-height: 1.1;
+    font-size: clamp(2.4rem, 7vw, 4.2rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
     overflow-wrap: anywhere;
 }
 
-h2,
+h2 {
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
 h3 {
-    line-height: 1.25;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--blue);
 }
 
 img {
@@ -38,20 +74,27 @@ img {
     width: 100%;
     max-width: 100%;
     height: auto;
-    border-radius: 20px;
+    border-radius: 14px;
 }
 
 li {
     list-style-type: none;
 }
 
-/* Focus clavier visible */
 a:focus-visible,
 button:focus-visible,
-.btn-toggle:focus-visible,
 .toggle-checkbox:focus-visible + .btn-toggle {
-    outline: 3px solid rgb(4, 0, 164);
+    outline: 3px solid var(--blue);
     outline-offset: 3px;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+    background: var(--line);
 }
 
 /* ==========================================================
@@ -62,47 +105,55 @@ header {
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    min-height: 100px;
+    min-height: 90px;
     width: 100%;
-    padding: 0 clamp(0.5rem, 3vw, 2rem);
-    border-bottom: solid 5px rgb(4, 0, 164);
+    padding: 0 var(--gutter);
+    background-color: var(--blue);
+    box-shadow: 0 2px 14px rgba(3, 0, 111, 0.25);
     position: sticky;
     top: 0;
-    background-color: white;
     z-index: 999;
 }
 
 .tete {
     display: flex;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 12px;
     align-items: center;
+}
+
+.tete > div {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #fff;
 }
 
 .a,
 .liendessu {
-    padding: 0.5em 1em;
-    border-radius: 25px;
+    font-family: var(--display);
+    font-weight: 600;
+    padding: 0.5em 1.1em;
+    border-radius: 10px;
     text-decoration: none;
-    color: black;
-    transition: 0.3s;
+    color: rgba(255, 255, 255, 0.85);
+    transition: 0.2s;
     white-space: nowrap;
 }
 
 .a {
-    margin: 0 20px;
+    margin: 0 2px;
 }
 
 .liendessu {
-    background-color: rgb(223, 223, 223);
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #fff;
 }
 
 .a:hover,
 .liendessu:hover {
-    background-color: rgb(4, 0, 164);
-    transform: scale(1.1);
-    color: white;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    background-color: #fff;
+    color: var(--blue);
 }
 
 .white:hover {
@@ -110,16 +161,18 @@ header {
 }
 
 .logoAccueil {
-    margin: 20px;
-    transition: 0.3s;
     width: 50px;
-    height: auto;
-    border-radius: 0;
+    height: 50px;
+    margin: 14px 8px 14px 0;
+    padding: 6px;
+    background-color: #fff;
+    border-radius: 12px;
+    object-fit: contain;
+    transition: 0.2s;
 }
 
 .logoAccueil:hover {
-    background-color: white;
-    transform: scale(1.2);
+    transform: scale(1.06);
 }
 
 /* ==========================================================
@@ -128,17 +181,33 @@ header {
 section,
 .titre,
 .gridaccueil {
-    padding-left: clamp(1rem, 4vw, 3rem);
-    padding-right: clamp(1rem, 4vw, 3rem);
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
 }
 
 .big_margin {
-    margin: clamp(80px, 12vw, 200px) 0;
+    margin: clamp(70px, 10vw, 130px) auto;
+}
+
+.title,
+.titre h1 {
+    text-align: center;
 }
 
 .title {
-    margin: 20px 0 clamp(40px, 7vw, 90px) 0;
-    text-align: center;
+    margin: 60px 0 clamp(40px, 6vw, 70px);
+}
+
+/* Petit trait sous les grands titres */
+.title::after,
+.titre h1::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 4px;
+    margin: 20px auto 0;
+    border-radius: 99px;
+    background: var(--blue);
 }
 
 .center {
@@ -147,33 +216,39 @@ section,
 
 .no_decoration {
     text-decoration: none;
-    color: black;
+    color: inherit;
 }
 
 /* ==========================================================
-   Grille de présentation (dev.html / infra.html)
+   Cartes de présentation (dev.html / infra.html)
    ========================================================== */
 .container {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: auto;
-    gap: 40px 30px;
-    max-width: 1400px;
+    gap: 36px 32px;
+    max-width: 1300px;
     margin: 0 auto;
 }
 
 .grid-item {
     display: grid;
     align-content: start;
-    align-items: center;
     justify-items: center;
     grid-template-columns: 1fr;
-    gap: 15px;
-    transition: 0.3s;
+    gap: 14px;
+    height: 100%;
+    padding: 12px 12px 26px;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    transition: 0.25s;
 }
 
 .grid-item:hover {
-    transform: scale(1.02);
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(4, 0, 164, 0.35);
 }
 
 .grid-item_center {
@@ -182,16 +257,10 @@ section,
     flex-direction: column;
     align-items: center;
     text-align: center;
-    margin-top: 20px;
-    transition: 0.3s;
 }
 
 .grid-item_center .grid-item {
-    width: calc(50% - 15px);
-}
-
-.grid-item_center:hover {
-    transform: scale(1.02);
+    width: calc(50% - 16px);
 }
 
 .grid-item .text {
@@ -199,22 +268,25 @@ section,
     flex-direction: column;
     align-items: center;
     text-align: center;
+    padding: 0 14px;
 }
 
 .grid-item .text h2 {
-    margin: 0.3em 0;
+    margin: 0.2em 0 0.3em;
+    color: var(--navy);
 }
 
 .grid-item .text p {
-    max-width: 600px;
+    max-width: 520px;
     margin: 0;
+    color: var(--muted);
 }
 
 .container img {
     width: 100%;
-    max-width: 650px;
-    height: clamp(220px, 28vw, 400px);
+    height: clamp(220px, 26vw, 340px);
     object-fit: cover;
+    border-radius: 12px;
 }
 
 .sp2 {
@@ -225,17 +297,21 @@ section,
    Blocs détaillés (texte + image)
    ========================================================== */
 .container2 {
-    max-width: 1400px;
+    max-width: 1300px;
     margin: 0 auto;
 }
 
 .grid-item-2 {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    justify-items: center;
     align-items: center;
-    gap: 20px;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    padding: clamp(1.5rem, 4vw, 3rem);
     margin: 40px 0;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
 }
 
 .grid-item-2 .text {
@@ -244,34 +320,66 @@ section,
     width: 100%;
 }
 
-.grid-item-2 img {
-    width: 90%;
-    max-height: 500px;
-    object-fit: cover;
+.grid-item-2 .text h2,
+.grid-item-2 .text .center {
+    text-align: left;
+    margin: 0 0 0.5em;
 }
 
 .grid-item-2 .text p {
-    margin: 0 45px;
-    max-width: 70ch;
+    margin: 0;
+    max-width: 62ch;
 }
 
 .resume {
-    align-self: center;
+    font-size: 1.08rem;
+    color: var(--muted);
+}
+
+.grid-item-2 img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(20, 23, 58, 0.14);
+}
+
+.texte-complet {
+    display: none;
+    margin-top: 8px;
+    padding: 18px 22px;
+    background-color: var(--bg);
+    border-left: 4px solid var(--blue);
+    border-radius: 0 12px 12px 0;
 }
 
 .texte-complet p {
-    line-height: 1.7;
+    line-height: 1.75;
+    max-width: none;
+    color: var(--text);
 }
 
 /* ==========================================================
    Page d'accueil
    ========================================================== */
 .titre {
+    padding-top: 50px;
     text-align: center;
 }
 
+.titre h1 {
+    margin: 0.2em 0 0.3em;
+}
+
 .titre p {
-    color: rgb(112, 112, 112);
+    max-width: 60ch;
+    margin: 1.2em auto 0;
+    font-size: 1.12rem;
+    color: var(--muted);
+}
+
+.petit {
+    margin: 4em auto;
 }
 
 .logoaccueil {
@@ -279,21 +387,16 @@ section,
     margin: 2em auto;
     max-width: 600px;
     width: calc(100% - 2rem);
-}
-
-.petit {
-    width: 50%;
-    margin-top: 4em;
-    margin-bottom: 4em;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
 }
 
 .gridaccueil {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: auto;
-    gap: 1em;
+    gap: 36px;
     align-items: center;
-    max-width: 1500px;
+    max-width: 1400px;
     margin: 0 auto;
 }
 
@@ -301,32 +404,46 @@ section,
     width: 100%;
     max-width: 700px;
     margin: auto;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.gridaccueil div h2 {
+    margin-top: 0;
 }
 
 .gridaccueil p {
     margin-bottom: 2em;
+    color: var(--muted);
 }
 
 .gridaccueil img {
     width: 100%;
     max-width: 700px;
     margin: auto;
-    transition: 0.3s;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
 }
 
 .plus {
     display: inline-block;
-    color: white;
+    font-family: var(--display);
+    font-weight: 600;
+    color: #fff;
     text-decoration: none;
-    background-color: black;
-    padding: 1em;
-    border-radius: 5px;
-    transition: 0.3s;
+    background-color: var(--blue);
+    padding: 0.8em 1.6em;
+    border-radius: 10px;
+    transition: 0.2s;
 }
 
 .plus:hover {
-    padding: 1.3em;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: var(--blue-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(4, 0, 164, 0.3);
 }
 
 .gauche,
@@ -334,12 +451,10 @@ section,
     transition: 0.3s;
 }
 
-.droite:hover {
-    transform: scale(0.98) rotate(0.5deg);
-}
-
+.droite:hover,
 .gauche:hover {
-    transform: scale(0.98) rotate(-0.5deg);
+    transform: scale(1.015);
+    box-shadow: var(--shadow-hover);
 }
 
 /* ==========================================================
@@ -353,28 +468,44 @@ footer {
     gap: 10px;
     min-height: 100px;
     width: 100%;
-    padding: 0 clamp(0.5rem, 3vw, 2rem);
-    background-color: white;
+    padding: 0 var(--gutter);
     margin-top: 5em;
-    border-top: solid 5px rgb(4, 0, 164);
+    background-color: var(--navy);
+    color: #fff;
+}
+
+/* Dans dev.html / infra.html, le footer est dans une <section> */
+section footer {
+    width: auto;
+    margin-left: calc(-1 * var(--gutter));
+    margin-right: calc(-1 * var(--gutter));
+}
+
+footer + br {
+    display: none;
 }
 
 .fin {
     display: flex;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 14px;
     align-items: center;
-    margin-top: 1em;
+    font-family: var(--display);
+    font-weight: 600;
 }
 
 .logo {
-    width: 50px;
-    height: auto;
-    transition: 0.3s;
+    width: 46px;
+    height: 46px;
+    padding: 8px;
+    background-color: #fff;
+    border-radius: 12px;
+    object-fit: contain;
+    transition: 0.2s;
 }
 
 .logo:hover {
-    transform: scale(1.2);
+    transform: translateY(-3px);
 }
 
 /* ==========================================================
@@ -386,38 +517,36 @@ footer {
     pointer-events: none;
 }
 
-.texte-complet {
-    display: none;
-    margin-top: 15px;
-}
-
 .btn-toggle,
 .rep {
     display: inline-block;
-    background-color: rgb(4, 0, 164);
-    color: white;
-    padding: 10px 20px;
-    margin: 15px 45px;
-    cursor: pointer;
-    border: none;
-    border-radius: 25px;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: bold;
-    text-align: center;
-    transition: 0.3s;
-    user-select: none;
-}
-
-.btn-toggle {
     align-self: flex-start;
+    margin: 18px 0;
+    padding: 10px 22px;
+    background-color: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-family: var(--display);
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    transition: 0.2s;
 }
 
 .btn-toggle:hover,
 .rep:hover {
-    background-color: rgb(223, 223, 223);
-    color: black;
-    transform: scale(1.05);
+    background-color: var(--blue-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(4, 0, 164, 0.3);
+}
+
+.btn-toggle:active,
+.rep:active {
+    transform: translateY(0);
+    box-shadow: none;
 }
 
 .btn-toggle::after {
@@ -439,6 +568,11 @@ footer {
 /* ==========================================================
    Questions de compréhension
    ========================================================== */
+section > h2 {
+    text-align: center;
+    margin-bottom: 1.5em;
+}
+
 ol {
     padding: 0;
     margin: 0;
@@ -447,32 +581,37 @@ ol {
 .questions {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    max-width: 1400px;
+    gap: 28px;
+    max-width: 1300px;
     margin: 0 auto;
 }
 
 .question {
-    border: solid 2px rgb(4, 0, 164);
-    border-radius: 25px;
-    padding: 40px clamp(1.5rem, 5vw, 100px);
-    margin: 0;
-    box-shadow: 0 4px 5px rgba(0, 0, 0, 0.2);
-    background-color: rgb(241, 244, 255);
+    padding: clamp(1.5rem, 3vw, 2.2rem);
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--blue);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
 }
 
 .question h3 {
-    margin-top: 0;
+    margin: 0 0 0.4em;
 }
 
-.question .rep {
-    margin-left: 0;
-    margin-right: 0;
+.question p {
+    margin: 0;
 }
 
 .reponse {
     display: none;
-    margin-top: 10px;
+    margin-top: 6px;
+    padding: 12px 16px;
+    background-color: var(--tint);
+    border-left: 4px solid var(--blue);
+    border-radius: 0 10px 10px 0;
+    font-weight: 600;
+    color: var(--navy);
 }
 
 /* ==========================================================
@@ -480,20 +619,11 @@ ol {
    ========================================================== */
 @media (max-width: 1000px) {
     .container {
-        gap: 30px 20px;
+        gap: 30px 22px;
     }
 
-    .grid-item-2 .text p {
-        margin: 0 20px;
-    }
-
-    .btn-toggle {
-        margin-left: 20px;
-        margin-right: 20px;
-    }
-
-    .question {
-        padding: 30px 1.5rem;
+    .grid-item_center .grid-item {
+        width: calc(50% - 11px);
     }
 }
 
@@ -508,21 +638,17 @@ ol {
     header {
         position: static;
         justify-content: center;
-        padding-bottom: 10px;
+        padding-bottom: 12px;
     }
 
     .tete {
         justify-content: center;
-        gap: 10px;
-    }
-
-    .a {
-        margin: 0 4px;
     }
 
     .container,
     .gridaccueil,
-    .questions {
+    .questions,
+    .grid-item-2 {
         grid-template-columns: 1fr;
     }
 
@@ -534,30 +660,13 @@ ol {
         width: 100%;
     }
 
-    .grid-item-2 {
-        grid-template-columns: 1fr;
-    }
-
-    .grid-item-2 img {
-        width: 100%;
-    }
-
-    /* Texte avant l'image dans les blocs « gauche » */
+    /* Texte avant l'image dans tous les blocs détaillés */
     .grid-item-2 .text {
         order: 1;
     }
 
     .grid-item-2 img {
         order: 2;
-    }
-
-    .grid-item-2 .text p {
-        margin: 0;
-    }
-
-    .btn-toggle {
-        margin-left: 0;
-        margin-right: 0;
     }
 
     /* Accueil : texte puis image à chaque fois */
@@ -569,13 +678,10 @@ ol {
         order: 3;
     }
 
-    .petit {
-        width: 80%;
-    }
-
     footer {
         justify-content: center;
-        padding-bottom: 10px;
+        padding-top: 14px;
+        padding-bottom: 14px;
     }
 }
 
