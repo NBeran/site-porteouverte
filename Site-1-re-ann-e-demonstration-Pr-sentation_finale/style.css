@@ -1,20 +1,70 @@
-body {
-    font-family: Arial, sans-serif;
-    font-size: 16px;
-    width: 100%;
-    margin: 0px;
+/* ==========================================================
+   Base
+   ========================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
 html {
     scroll-behavior: smooth;
+    /* évite que les ancres (#HTML, #Server…) passent sous le header sticky */
+    scroll-padding-top: 120px;
 }
 
+body {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    width: 100%;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+h1 {
+    font-size: clamp(2.4rem, 8vw, 4.7rem);
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+}
+
+h2,
+h3 {
+    line-height: 1.25;
+}
+
+img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 20px;
+}
+
+li {
+    list-style-type: none;
+}
+
+/* Focus clavier visible */
+a:focus-visible,
+button:focus-visible,
+.btn-toggle:focus-visible,
+.toggle-checkbox:focus-visible + .btn-toggle {
+    outline: 3px solid rgb(4, 0, 164);
+    outline-offset: 3px;
+}
+
+/* ==========================================================
+   Header
+   ========================================================== */
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 100px;
+    flex-wrap: wrap;
+    min-height: 100px;
     width: 100%;
+    padding: 0 clamp(0.5rem, 3vw, 2rem);
     border-bottom: solid 5px rgb(4, 0, 164);
     position: sticky;
     top: 0;
@@ -24,40 +74,35 @@ header {
 
 .tete {
     display: flex;
+    flex-wrap: wrap;
     gap: 20px;
     align-items: center;
 }
 
-.a {
+.a,
+.liendessu {
     padding: 0.5em 1em;
     border-radius: 25px;
     text-decoration: none;
     color: black;
-    margin: 0 20px;
     transition: 0.3s;
+    white-space: nowrap;
+}
+
+.a {
+    margin: 0 20px;
 }
 
 .liendessu {
     background-color: rgb(223, 223, 223);
-    padding: 0.5em 1em;
-    border-radius: 25px;
-    text-decoration: none;
-    color: black;
-    transition: 0.3s;
 }
 
+.a:hover,
 .liendessu:hover {
     background-color: rgb(4, 0, 164);
-    transform: scale(1.2);
+    transform: scale(1.1);
     color: white;
-    box-shadow: 0 4px 12px rgba(0.2, 0.2, 0.2, 0.2);
-}
-
-.a:hover {
-    background-color: rgb(4, 0, 164);
-    transform: scale(1.2);
-    color: white;
-    box-shadow: 0 4px 12px rgba(0.2, 0.2, 0.2, 0.2);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .white:hover {
@@ -68,6 +113,8 @@ header {
     margin: 20px;
     transition: 0.3s;
     width: 50px;
+    height: auto;
+    border-radius: 0;
 }
 
 .logoAccueil:hover {
@@ -75,12 +122,22 @@ header {
     transform: scale(1.2);
 }
 
+/* ==========================================================
+   Contenu commun
+   ========================================================== */
+section,
+.titre,
+.gridaccueil {
+    padding-left: clamp(1rem, 4vw, 3rem);
+    padding-right: clamp(1rem, 4vw, 3rem);
+}
+
 .big_margin {
-    margin: 200px 0;
+    margin: clamp(80px, 12vw, 200px) 0;
 }
 
 .title {
-    margin: 20px 0 90px 0;
+    margin: 20px 0 clamp(40px, 7vw, 90px) 0;
     text-align: center;
 }
 
@@ -93,30 +150,29 @@ header {
     color: black;
 }
 
-.sp2 {
-    grid-column: span 2;
-}
-
+/* ==========================================================
+   Grille de présentation (dev.html / infra.html)
+   ========================================================== */
 .container {
     display: grid;
-    grid-template-columns: repeat(2, 47%);
-    grid-template-rows: repeat(2, 600px);
-    gap: 30px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    gap: 40px 30px;
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
 .grid-item {
     display: grid;
+    align-content: start;
     align-items: center;
     justify-items: center;
     grid-template-columns: 1fr;
+    gap: 15px;
     transition: 0.3s;
 }
 
 .grid-item:hover {
-    transform: scale(1.02);
-}
-
-.grid-item_center:hover {
     transform: scale(1.02);
 }
 
@@ -130,46 +186,86 @@ header {
     transition: 0.3s;
 }
 
+.grid-item_center .grid-item {
+    width: calc(50% - 15px);
+}
+
+.grid-item_center:hover {
+    transform: scale(1.02);
+}
+
 .grid-item .text {
-    display: grid;
-    grid-template-columns: repeat(2, 45%);
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-items: center;
+    text-align: center;
+}
+
+.grid-item .text h2 {
+    margin: 0.3em 0;
 }
 
 .grid-item .text p {
     max-width: 600px;
+    margin: 0;
 }
 
 .container img {
-    width: 650px;
-    height: 400px;
+    width: 100%;
+    max-width: 650px;
+    height: clamp(220px, 28vw, 400px);
     object-fit: cover;
+}
+
+.sp2 {
+    grid-column: auto;
+}
+
+/* ==========================================================
+   Blocs détaillés (texte + image)
+   ========================================================== */
+.container2 {
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
 .grid-item-2 {
     display: grid;
-    grid-template-columns: repeat(2, 50%);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     justify-items: center;
     align-items: center;
+    gap: 20px;
     margin: 40px 0;
 }
 
 .grid-item-2 .text {
     display: flex;
     flex-direction: column;
-    grid-template-columns: 1fr;
+    width: 100%;
 }
 
 .grid-item-2 img {
+    width: 90%;
     max-height: 500px;
     object-fit: cover;
 }
 
 .grid-item-2 .text p {
     margin: 0 45px;
+    max-width: 70ch;
 }
 
+.resume {
+    align-self: center;
+}
+
+.texte-complet p {
+    line-height: 1.7;
+}
+
+/* ==========================================================
+   Page d'accueil
+   ========================================================== */
 .titre {
     text-align: center;
 }
@@ -179,27 +275,47 @@ header {
 }
 
 .logoaccueil {
-    display: flex;
-    margin: auto;
-    margin-bottom: 2em;
-    margin-top: 2em;
+    display: block;
+    margin: 2em auto;
     max-width: 600px;
-    width: 100%;
+    width: calc(100% - 2rem);
+}
+
+.petit {
+    width: 50%;
+    margin-top: 4em;
+    margin-bottom: 4em;
 }
 
 .gridaccueil {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
     gap: 1em;
+    align-items: center;
+    max-width: 1500px;
+    margin: 0 auto;
 }
 
-img {
+.gridaccueil div {
     width: 100%;
-    border-radius: 20px;
+    max-width: 700px;
+    margin: auto;
+}
+
+.gridaccueil p {
+    margin-bottom: 2em;
+}
+
+.gridaccueil img {
+    width: 100%;
+    max-width: 700px;
+    margin: auto;
+    transition: 0.3s;
 }
 
 .plus {
+    display: inline-block;
     color: white;
     text-decoration: none;
     background-color: black;
@@ -208,18 +324,13 @@ img {
     transition: 0.3s;
 }
 
-.gridaccueil p {
-    margin-bottom: 2em;
+.plus:hover {
+    padding: 1.3em;
+    background-color: rgba(0, 0, 0, 0.5);
 }
 
-.gridaccueil div {
-    width: 700px;
-    margin: auto;
-}
-
-.gridaccueil img {
-    width: 700px;
-    margin: auto;
+.gauche,
+.droite {
     transition: 0.3s;
 }
 
@@ -231,29 +342,18 @@ img {
     transform: scale(0.98) rotate(-0.5deg);
 }
 
-.gauche,
-.droite {
-    transition: 0.3s;
-}
-
-.plus:hover {
-    padding: 1.3em;
-    background-color: rgba(0, 0, 0, 0.5);
-}
-
-.logo {
-    width: 50px;
-    transition: 0.3s;
-}
-
+/* ==========================================================
+   Footer
+   ========================================================== */
 footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 100px;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 100px;
     width: 100%;
-    position: sticky;
-    top: 0;
+    padding: 0 clamp(0.5rem, 3vw, 2rem);
     background-color: white;
     margin-top: 5em;
     border-top: solid 5px rgb(4, 0, 164);
@@ -261,47 +361,47 @@ footer {
 
 .fin {
     display: flex;
+    flex-wrap: wrap;
     gap: 20px;
     align-items: center;
     margin-top: 1em;
+}
+
+.logo {
+    width: 50px;
+    height: auto;
+    transition: 0.3s;
 }
 
 .logo:hover {
     transform: scale(1.2);
 }
 
-body {
-    font-family: Verdana, Geneva, Tahoma, sans-serif, Helvetica, sans-serif;
-}
-
-h1 {
-    font-size: 75px;
-}
-
-.petit {
-    width: 50%;
-    margin-top: 4em;
-    margin-bottom: 4em;
-}
-
+/* ==========================================================
+   Boutons « Voir plus » / « Réponse »
+   ========================================================== */
 .toggle-checkbox {
-    display: none;
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
 }
 
 .texte-complet {
     display: none;
     margin-top: 15px;
-    transition: all 0.3s ease;
 }
 
-.btn-toggle {
+.btn-toggle,
+.rep {
     display: inline-block;
     background-color: rgb(4, 0, 164);
     color: white;
     padding: 10px 20px;
     margin: 15px 45px;
     cursor: pointer;
+    border: none;
     border-radius: 25px;
+    font-family: inherit;
     font-size: 14px;
     font-weight: bold;
     text-align: center;
@@ -309,7 +409,12 @@ h1 {
     user-select: none;
 }
 
-.btn-toggle:hover {
+.btn-toggle {
+    align-self: flex-start;
+}
+
+.btn-toggle:hover,
+.rep:hover {
     background-color: rgb(223, 223, 223);
     color: black;
     transform: scale(1.05);
@@ -319,59 +424,172 @@ h1 {
     content: "Voir plus";
 }
 
-.toggle-checkbox:checked~.texte-complet {
+.toggle-checkbox:checked ~ .texte-complet {
     display: block;
 }
 
-.toggle-checkbox:checked+.btn-toggle {
+.toggle-checkbox:checked + .btn-toggle {
     order: 999;
 }
 
-.toggle-checkbox:checked+.btn-toggle::after {
+.toggle-checkbox:checked + .btn-toggle::after {
     content: "Voir moins";
+}
+
+/* ==========================================================
+   Questions de compréhension
+   ========================================================== */
+ol {
+    padding: 0;
+    margin: 0;
+}
+
+.questions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.question {
+    border: solid 2px rgb(4, 0, 164);
+    border-radius: 25px;
+    padding: 40px clamp(1.5rem, 5vw, 100px);
+    margin: 0;
+    box-shadow: 0 4px 5px rgba(0, 0, 0, 0.2);
+    background-color: rgb(241, 244, 255);
+}
+
+.question h3 {
+    margin-top: 0;
+}
+
+.question .rep {
+    margin-left: 0;
+    margin-right: 0;
 }
 
 .reponse {
     display: none;
     margin-top: 10px;
-    transition: all 0.3s ease;
 }
 
-.rep {
-    display: inline-block;
-    background-color: rgb(4, 0, 164);
-    color: white;
-    padding: 10px 20px;
-    margin: 15px 45px;
-    cursor: pointer;
-    border-radius: 25px;
-    font-size: 14px;
-    font-weight: bold;
-    text-align: center;
-    transition: 0.3s;
-    user-select: none;
+/* ==========================================================
+   Tablette
+   ========================================================== */
+@media (max-width: 1000px) {
+    .container {
+        gap: 30px 20px;
+    }
+
+    .grid-item-2 .text p {
+        margin: 0 20px;
+    }
+
+    .btn-toggle {
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+
+    .question {
+        padding: 30px 1.5rem;
+    }
 }
 
-.rep:hover {
-    background-color: rgb(223, 223, 223);
-    color: black;
-    transform: scale(1.05);
+/* ==========================================================
+   Mobile
+   ========================================================== */
+@media (max-width: 800px) {
+    html {
+        scroll-padding-top: 20px;
+    }
+
+    header {
+        position: static;
+        justify-content: center;
+        padding-bottom: 10px;
+    }
+
+    .tete {
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .a {
+        margin: 0 4px;
+    }
+
+    .container,
+    .gridaccueil,
+    .questions {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-item_center {
+        grid-column: auto;
+    }
+
+    .grid-item_center .grid-item {
+        width: 100%;
+    }
+
+    .grid-item-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-item-2 img {
+        width: 100%;
+    }
+
+    /* Texte avant l'image dans les blocs « gauche » */
+    .grid-item-2 .text {
+        order: 1;
+    }
+
+    .grid-item-2 img {
+        order: 2;
+    }
+
+    .grid-item-2 .text p {
+        margin: 0;
+    }
+
+    .btn-toggle {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    /* Accueil : texte puis image à chaque fois */
+    .gridaccueil img:nth-child(3) {
+        order: 4;
+    }
+
+    .gridaccueil div:nth-child(4) {
+        order: 3;
+    }
+
+    .petit {
+        width: 80%;
+    }
+
+    footer {
+        justify-content: center;
+        padding-bottom: 10px;
+    }
 }
 
-.questions {
-    display: grid;
-    grid-template-columns: 1fr 1fr ;
-}
+/* ==========================================================
+   Accessibilité : mouvements réduits
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 
-
-.question{
-    border: solid 2px rgb(4, 0, 164);
-    border-radius: 25px;
-    padding: 40px 100px;
-    margin: 20px 50px;
-    box-shadow: 0 4px 5px rgba(0.2, 0.2, 0.2, 0.2);
-    background-color: rgb(241, 244, 255);
-}
-li{
-    list-style-type: none;
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
 }
